@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#d4e2d4">
+  <title>🌿 Sumbul Kids – 80+ Fitur Lengkap</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+    body{background:#f8f4e6;display:flex;justify-content:center;align-items:center;min-height:100vh;transition:background .4s}
+    .night body{background:#1b2838}
+    .app{width:100%;max-width:480px;min-height:100vh;background:#eaf4ea;border-radius:30px 30px 0 0;padding:20px 12px 30px;position:relative;box-shadow:0 -10px 30px rgba(0,0,0,.1);transition:.4s}
+    .night .app{background:#1e2d3a;color:#eee}
+    .night h1,.night h2,.night h3{color:#d4af37}
+    h1{font-size:1.8rem;text-align:center;color:#4a7c59;margin-bottom:4px}
+    .sub{text-align:center;color:#6a9b7a;margin-bottom:20px;font-size:.8rem}
+    .grid{display:grid;gap:10px;justify-items:center}
+    .grid-2{grid-template-columns:repeat(2,1fr)}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-4{grid-template-columns:repeat(4,1fr)}
+    .grid-5{grid-template-columns:repeat(5,1fr)}
+    .card{background:#ffffffdd;backdrop-filter:blur(12px);border-radius:20px;padding:14px 6px;text-align:center;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.08);border:2px solid #c8e0c8;transition:.2s;width:100%}
+    .card:active{transform:scale(.94)}
+    .card .icon{font-size:2.5rem;display:block}
+    .card .label{font-size:.7rem;font-weight:700;color:#3d5e40;margin-top:6px}
+    .view{display:none;animation:fade .3s}
+    .view.active{display:block}
+    @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    .back-btn{background:none;border:none;font-size:2rem;color:#4a7c59;cursor:pointer;margin-bottom:6px;position:absolute;top:10px;left:12px;z-index:5}
+    .night .back-btn{color:#d4af37}
+    .letter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+    .letter-item{background:#f5e1c0;border-radius:16px;padding:10px 4px;text-align:center;font-size:1.8rem;cursor:pointer;border:2px solid #b59b6b;transition:.1s}
+    .letter-item:active{background:#f2c94c;transform:scale(.95)}
+    .popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);background:white;border-radius:28px;padding:24px;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.3);z-index:200;transition:.3s cubic-bezier(.175,.885,.32,1.275)}
+    .popup.show{transform:translate(-50%,-50%) scale(1)}
+    .night .popup{background:#2e4b3e;color:white}
+    .big-letter{font-size:7rem;color:#3d5e40}
+    button{background:#6a9b7a;border:none;border-radius:30px;padding:10px 18px;color:white;font-weight:bold;cursor:pointer;margin:4px;font-size:.9rem}
+    .night button{background:#4a7c59}
+    canvas{border:3px dashed #a3c4a3;border-radius:20px;background:white;width:100%;touch-action:none}
+    .night-toggle{position:absolute;top:16px;right:60px;font-size:1.5rem;cursor:pointer;background:none;border:none;z-index:10}
+    .maskot-area{position:absolute;top:12px;right:16px;display:flex;align-items:center;gap:4px;cursor:pointer;z-index:10}
+    .maskot{font-size:2.5rem;transition:.3s}
+    .list-item{background:#fff;border-radius:16px;padding:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center}
+    .night .list-item{background:#263b4a}
+    .tabs{display:flex;gap:4px;margin:10px 0}
+    .tab{padding:8px 14px;background:#c8e0c8;border-radius:20px;cursor:pointer;font-size:.8rem}
+    .tab.active{background:#6a9b7a;color:white}
+    .kostum-select{display:flex;gap:6px;margin:10px 0}
+    .kostum-option{font-size:2rem;cursor:pointer;padding:4px;border-radius:12px;border:2px solid transparent}
+    .kostum-option.active{border-color:#6a9b7a}
+    .confetti{position:fixed;width:10px;height:10px;background:gold;border-radius:50%;animation:fall linear forwards}
+    @keyframes fall{0%{transform:translateY(-100vh);opacity:1}100%{transform:translateY(100vh);opacity:0}}
+    .sync-animation{display:inline-block;animation:spin 1s linear infinite}
+    @keyframes spin{100%{transform:rotate(360deg)}}
+    .hidden{display:none}
+  </style>
+</head>
+<body>
+<div class="app" id="app">
+  <!-- Maskot Pendamping -->
+  <div class="maskot-area" id="maskotCompanion" onclick="speak('Halo, ayo kita belajar!', 'id')" title="Teman Belajar">
+    <span class="maskot" id="maskotIcon">🐰</span>
+  </div>
+  <button class="night-toggle" onclick="toggleNight()">🌙</button>
+  <h1>🌿 Sumbul Kids</h1>
+  <p class="sub">Petualangan Belajar Alam</p>
+
+  <!-- ====== HOME ====== -->
+  <div id="home" class="view active">
+    <div class="grid grid-3">
+      <div class="card" onclick="navigate('mengajiHome')"><span class="icon">🕌</span><span class="label">Mengaji</span></div>
+      <div class="card" onclick="navigate('bahasaHome')"><span class="icon">🔤</span><span class="label">Bahasa</span></div>
+      <div class="card" onclick="navigate('matematikaHome')"><span class="icon">🔢</span><span class="label">Matematika</span></div>
+      <div class="card" onclick="navigate('sainsHome')"><span class="icon">🔬</span><span class="label">Sains</span></div>
+      <div class="card" onclick="navigate('kognitifHome')"><span class="icon">🧩</span><span class="label">Kognitif</span></div>
+      <div class="card" onclick="navigate('sosialHome')"><span class="icon">🎉</span><span class="label">Seru</span></div>
+      <div class="card" onclick="navigate('parentDashboard')"><span class="icon">👪</span><span class="label">Orang Tua</span></div>
+    </div>
+  </div>
+
+  <!-- ====== SEMUA VIEW AKAN DI-RENDER DINAMIS OLEH JAVASCRIPT ====== -->
+  <div id="mengajiHome" class="view"></div>
+  <div id="hijaiyah" class="view"></div>
+  <div id="iqroLevels" class="view"></div>
+  <div id="harakat" class="view"></div>
+  <div id="tracing" class="view"></div>
+  <div id="surahPendek" class="view"></div>
+  <div id="doaHarian" class="view"></div>
+  <div id="wudhuSholat" class="view"></div>
+  <div id="laguIslami" class="view"></div>
+  <div id="gameTebakHuruf" class="view"></div>
+  <div id="bahasaHome" class="view"></div>
+  <div id="alphabet" class="view"></div>
+  <div id="sukuKata" class="view"></div>
+  <div id="multiLang" class="view"></div>
+  <div id="kamus" class="view"></div>
+  <div id="kalimat" class="view"></div>
+  <div id="antonim" class="view"></div>
+  <div id="matematikaHome" class="view"></div>
+  <div id="angka" class="view"></div>
+  <div id="operasi" class="view"></div>
+  <div id="perbandingan" class="view"></div>
+  <div id="pola" class="view"></div>
+  <div id="klasifikasi" class="view"></div>
+  <div id="pecahan" class="view"></div>
+  <div id="jam" class="view"></div>
+  <div id="sainsHome" class="view"></div>
+  <div id="siklus" class="view"></div>
+  <div id="anatomi" class="view"></div>
+  <div id="eksperimen" class="view"></div>
+  <div id="keselamatan" class="view"></div>
+  <div id="geografi" class="view"></div>
+  <div id="isyarat" class="view"></div>
+  <div id="sosialHome" class="view"></div>
+  <div id="duel" class="view"></div>
+  <div id="tantangan" class="view"></div>
+  <div id="leaderboard" class="view"></div>
+  <div id="galeri" class="view"></div>
+  <div id="event" class="view"></div>
+  <div id="petVirtual" class="view"></div>
+  <div id="karaoke" class="view"></div>
+  <div id="kartuUcapan" class="view"></div>
+  <div id="kebun" class="view"></div>
+  <div id="coop" class="view"></div>
+  <div id="kostumMaskot" class="view"></div>
+  <div id="tracingAngka" class="view"></div>
+  <div id="peta" class="view"></div>
+  <div id="levelSystem" class="view"></div>
+  <div id="stiker" class="view"></div>
+  <div id="maskotPilih" class="view"></div>
+  <div id="kognitifHome" class="view"></div>
+  <div id="shadowMatch" class="view"></div>
+  <div id="sortir" class="view"></div>
+  <div id="suaraAlam" class="view"></div>
+  <div id="mewarnai" class="view"></div>
+  <div id="arFlashcards" class="view"></div>
+  <div id="emosi" class="view"></div>
+  <div id="kebiasaanBaik" class="view"></div>
+  <div id="cerita" class="view"></div>
+  <div id="jukebox" class="view"></div>
+  <div id="papanMusik" class="view"></div>
+  <div id="rekamSuara" class="view"></div>
+  <div id="parentDashboard" class="view"></div>
+  <div id="childLock" class="view"></div>
+  <div id="durasi" class="view"></div>
+  <div id="worksheet" class="view"></div>
+  <div id="adaptiveReport" class="view"></div>
+  <div id="cloudSync" class="view"></div>
+  <div id="weeklyReport" class="view"></div>
+  <div id="pengingat" class="view"></div>
+
+  <!-- POPUP -->
+  <div class="popup" id="popup">
+    <div class="big-letter" id="popupLetter"></div>
+    <button id="popupSpeak" onclick="speakPopup()">🔊 Dengar</button>
+    <button onclick="closePopup()">Tutup</button>
+  </div>
+</div>
+
+<script>
+  // ========== DATA ==========
+  const hijaiyah = 'ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن و ه لا ي'.split(' ').map(l=>({letter:l}));
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(l=>({letter:l}));
+  const surah = [
+    {nama:'Al-Fatihah', text:'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ'},
+    {nama:'Al-Ikhlas', text:'قُلْ هُوَ اللَّهُ أَحَدٌ'},
+    {nama:'An-Nas', text:'قُلْ أَعُوذُ بِرَبِّ النَّاسِ'}
+  ];
+  const doa = [
+    {nama:'Sebelum Makan', text:'اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا'},
+    {nama:'Sebelum Tidur', text:'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا'}
+  ];
+  let currentPopupText = '';
+
+  // ========== FUNGSI DASAR ==========
+  function speak(text, lang='ar') {
+    if(!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang; u.rate = 0.8;
+    window.speechSynthesis.speak(u);
+  }
+
+  function navigate(id) {
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    const view = document.getElementById(id);
+    if(view) view.classList.add('active');
+    renderView(id);
+    updateMaskotAppearance();
+  }
+
+  function renderView(id) {
+    const container = document.getElementById(id);
+    if(!container) return;
+    switch(id) {
+      // ========== MENGAJI ==========
+      case 'mengajiHome': container.innerHTML = `<button class="back-btn" onclick="navigate('home')">←</button><h2>🕌 Mengaji & Iqro</h2><div class="grid grid-3">${card('Hijaiyah','🅰️','hijaiyah')}${card('Iqro 1-6','📚','iqroLevels')}${card('Harakat','🔉','harakat')}${card('Tracing','✍️','tracing')}${card('Surah Pendek','📖','surahPendek')}${card('Doa Harian','🤲','doaHarian')}${card('Wudhu/Sholat','🛐','wudhuSholat')}${card('Lagu Islami','🎵','laguIslami')}${card('Tebak Huruf','🎮','gameTebakHuruf')}</div>`; break;
+      case 'hijaiyah': container.innerHTML = `<button class="back-btn" onclick="navigate('mengajiHome')">←</button><h2>Huruf Hijaiyah</h2><div class="letter-grid" id="hGrid"></div>`; renderLetterGrid('hGrid', hijaiyah, 'ar'); break;
+      case 'iqroLevels': container.innerHTML = `<button class="back-btn" onclick="navigate('mengajiHome')">←</button><h2>📚 Iqro 1-6</h2><div class="grid grid-2" id="iqroGrid"></div>`; let iq=''; for(let i=1;i<=6;i++) iq+=`<div class="card" onclick="speak('Iqro ${i}','ar')">📖 Iqro ${i}</div>`; document.getElementById('iqroGrid').innerHTML=iq; break;
+      case 'harakat': container.innerHTML = `<button class="back-btn" onclick="navigate('mengajiHome')">←</button><h2>🔉 Harakat</h2><div class="grid grid-3">${['Fathah','Kasrah','Dhammah','Tanwin'].map(h=>`<div class="card" onclick="speak('${h}','ar')"><span class="icon">🔹</span>${h}</div>`).join('')}</div>`; break;
+      case 'tracing': container.innerHTML = `<button class="back-btn" onclick="navigate('mengajiHome')">←</button><h2>✍️ Tracing Hijaiyah</h2><canvas id="traceCanvas" width="300" height="200"></canvas><br><button onclick="clearCanvas()">Hapus</button><button onclick="saveCanvas()">Simpan</button>`; initCanvas('traceCanvas'); break;
+      case 'surahPendek': container.innerHTML = `<button class="back-btn" onclick="navigate('mengajiHome')">←</button><h2>📖 Surah Pendek</h2>${surah.map(s=>`<div class="list-item"><span>${s.nama}</span><button onclick="speak('${s.text}','ar')">🔊</button></div>`).join('')}`; break;
+      case 'doaHarian': container.innerHTML = `<button class="back-btn" onclick="navigate('mengajiHome')">←</button><h2>🤲 Doa Harian</h2>${doa.map(d=>`<div class="list-item"><span>${d.nama}</span><button onclick="speak('${d.text}','ar')">🔊</button></div>`).join('')}`; break;
+      case 'wudhuSholat': container.innerHTML = `<button class="back-btn" onclick="navigate('mengajiHome')">←</button><h2>🛐 Wudhu & Sholat</h2><div class="grid grid-4">${['Niat','Cuci tangan','Kumur','Hidung','Muka','Tangan','Kepala','Telinga','Kaki'].map(s=>`<div class="card" onclick="speak('${s}','id')">${s}</div>`).join('')}</div>`; break;
+      case 'laguIslami': container.innerHTML = `<button class="back-btn" onclick="navigate('mengajiHome')">←</button><h2>🎵 Lagu Islami</h2><div class="list-item" onclick="speak('Rukun Islam')">🎶 Rukun Islam</div><div class="list-item" onclick="speak('Hijaiyah song')">🎵 Hijaiyah</div>`; break;
+      case 'gameTebakHuruf': container.innerHTML = `<button class="back-btn" onclick="navigate('mengajiHome')">←</button><h2>🎮 Tebak Huruf</h2><p id="tebakSoal">Suara huruf apa?</p><div class="letter-grid" id="tebakOptions"></div><button onclick="generateTebakAdaptive()">Coba Lagi</button>`; generateTebakAdaptive(); break;
+
+      // ========== BAHASA ==========
+      case 'bahasaHome': container.innerHTML = `<button class="back-btn" onclick="navigate('home')">←</button><h2>🔤 Bahasa</h2><div class="grid grid-3">${card('Alphabet','🇬🇧','alphabet')}${card('Suku Kata','📖','sukuKata')}${card('Multi Bahasa','🌐','multiLang')}${card('Kamus','📚','kamus')}${card('Kalimat','📝','kalimat')}${card('Antonim','↔️','antonim')}</div>`; break;
+      case 'alphabet': container.innerHTML = `<button class="back-btn" onclick="navigate('bahasaHome')">←</button><h2>Alphabet Phonics</h2><div class="letter-grid" id="alphaGrid"></div>`; renderLetterGrid('alphaGrid', alphabet, 'en-US'); break;
+      case 'sukuKata': container.innerHTML = `<button class="back-btn" onclick="navigate('bahasaHome')">←</button><h2>Suku Kata</h2><div class="grid grid-4" id="sukuGrid"></div>`; const suku=['BA','BI','BU','BE','BO','CA','CI','CU']; document.getElementById('sukuGrid').innerHTML=suku.map(s=>`<div class="card" onclick="speak('${s}','id')">${s}</div>`).join(''); break;
+      case 'multiLang': container.innerHTML = `<button class="back-btn" onclick="navigate('bahasaHome')">←</button><h2>🌐 Multi Bahasa</h2><p>Pilih kata: 🍎 Apel</p><button onclick="speak('apel','id')">🇮🇩 Indonesia</button><button onclick="speak('apple','en')">🇬🇧 English</button><button onclick="speak('苹果','zh-CN')">🇨🇳 中文</button>`; break;
+      case 'kamus': container.innerHTML = `<button class="back-btn" onclick="navigate('bahasaHome')">←</button><h2>📚 Kamus Tematik</h2><div class="tabs" id="kategoriTabs"></div><div id="kamusContent"></div>`; renderKamus(); break;
+      case 'kalimat': container.innerHTML = `<button class="back-btn" onclick="navigate('bahasaHome')">←</button><h2>📝 Susun Kalimat</h2><p>Aku __ bola.</p><button onclick="speak('Aku suka bola','id')">🔊 Dengar</button>`; break;
+      case 'antonim': container.innerHTML = `<button class="back-btn" onclick="navigate('bahasaHome')">←</button><h2>↔️ Antonim</h2><div class="grid grid-2">${['Besar/Kecil','Panas/Dingin','Siang/Malam'].map(a=>`<div class="card" onclick="speak('${a}','id')">${a}</div>`).join('')}</div>`; break;
+
+      // ========== MATEMATIKA ==========
+      case 'matematikaHome': container.innerHTML = `<button class="back-btn" onclick="navigate('home')">←</button><h2>🔢 Matematika</h2><div class="grid grid-3">${card('Angka','1️⃣','angka')}${card('Operasi','➕','operasi')}${card('Banding','⚖️','perbandingan')}${card('Pola','🔮','pola')}${card('Klasifikasi','🗂️','klasifikasi')}${card('Pecahan','🍕','pecahan')}${card('Jam','⏰','jam')}</div>`; break;
+      case 'angka': container.innerHTML = `<button class="back-btn" onclick="navigate('matematikaHome')">←</button><h2>Angka 1-50</h2><div class="grid grid-5" id="numberGrid"></div>`; let nums=''; for(let i=1;i<=50;i++) nums+=`<div class="letter-item" onclick="speak('${i}','id')">${i}</div>`; document.getElementById('numberGrid').innerHTML=nums; break;
+      case 'operasi': container.innerHTML = `<button class="back-btn" onclick="navigate('matematikaHome')">←</button><h2>➕ Operasi Dasar</h2><p id="soalOp"></p><input type="number" id="jawabanOp"><button onclick="cekOperasi()">Cek</button>`; generateOperasi(); break;
+      case 'perbandingan': container.innerHTML = `<button class="back-btn" onclick="navigate('matematikaHome')">←</button><h2>⚖️ Perbandingan</h2><p>5 > 3 <button onclick="speak('lima lebih besar dari tiga','id')">🔊</button></p>`; break;
+      case 'pola': container.innerHTML = `<button class="back-btn" onclick="navigate('matematikaHome')">←</button><h2>🔮 Pola</h2><p>🔴🔵🔴? <button onclick="speak('biru','id')">Jawab</button></p>`; break;
+      case 'klasifikasi': container.innerHTML = `<button class="back-btn" onclick="navigate('matematikaHome')">←</button><h2>🗂️ Klasifikasi</h2><p>Kelompokkan hewan dan buah: 🐶🍎🐱🍌</p>`; break;
+      case 'pecahan': container.innerHTML = `<button class="back-btn" onclick="navigate('matematikaHome')">←</button><h2>🍕 Pecahan</h2><p>1/2 kue, 1/3 kue</p><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23f4b642'/%3E%3Cpath d='M50 50 L50 10 A40 40 0 0 1 90 50 Z' fill='%23a3c4a3'/%3E%3C/svg%3E" width="100">`; break;
+      case 'jam': container.innerHTML = `<button class="back-btn" onclick="navigate('matematikaHome')">←</button><h2>⏰ Jam</h2><p>Putar jarum: <input type="range" min="0" max="23" id="jamSlider"><span id="jamDisplay">12:00</span></p>`; document.getElementById('jamSlider').oninput=function(){document.getElementById('jamDisplay').innerText=this.value+':00'}; break;
+
+      // ========== SAINS ==========
+      case 'sainsHome': container.innerHTML = `<button class="back-btn" onclick="navigate('home')">←</button><h2>🔬 Sains & Alam</h2><div class="grid grid-3">${card('Siklus','🦋','siklus')}${card('Anatomi','🫀','anatomi')}${card('Eksperimen','🧪','eksperimen')}${card('Keselamatan','⚠️','keselamatan')}${card('Geografi','🌍','geografi')}${card('Isyarat','🤟','isyarat')}</div>`; break;
+      case 'siklus': container.innerHTML = `<button class="back-btn" onclick="navigate('sainsHome')">←</button><h2>🦋 Siklus Alam</h2><p>Metamorfosis kupu-kupu: telur → ulat → kepompong → kupu-kupu</p>`; break;
+      case 'anatomi': container.innerHTML = `<button class="back-btn" onclick="navigate('sainsHome')">←</button><h2>🫀 Anatomi</h2><p>Jantung, paru-paru, otak (sentuh untuk suara)</p>`; break;
+      case 'eksperimen': container.innerHTML = `<button class="back-btn" onclick="navigate('sainsHome')">←</button><h2>🧪 Eksperimen</h2><p>🔴+🔵=🟣</p>`; break;
+      case 'keselamatan': container.innerHTML = `<button class="back-btn" onclick="navigate('sainsHome')">←</button><h2>⚠️ Keselamatan</h2><p>Hati-hati api, listrik, pisau.</p>`; break;
+      case 'geografi': container.innerHTML = `<button class="back-btn" onclick="navigate('sainsHome')">←</button><h2>🌍 Geografi</h2><p>Planet: Merkurius, Venus, Bumi...</p>`; break;
+      case 'isyarat': container.innerHTML = `<button class="back-btn" onclick="navigate('sainsHome')">←</button><h2>🤟 Bahasa Isyarat</h2><p>✋ = halo, 🙏 = terima kasih</p>`; break;
+
+      // ========== SOSIAL ==========
+      case 'sosialHome': container.innerHTML = `<button class="back-btn" onclick="navigate('home')">←</button><h2>🎉 Seru & Sosial</h2><div class="grid grid-3">${card('Duel','⚔️','duel')}${card('Tantangan','🏆','tantangan')}${card('Leaderboard','🏅','leaderboard')}${card('Galeri','🖼️','galeri')}${card('Event','🎪','event')}${card('Pet Virtual','🐾','petVirtual')}${card('Karaoke','🎤','karaoke')}${card('Kartu Ucapan','💌','kartuUcapan')}${card('Kebun','🌱','kebun')}${card('Co-Op','👨‍👧','coop')}${card('Kostum Maskot','👗','kostumMaskot')}</div>`; break;
+      case 'duel': container.innerHTML = `<button class="back-btn" onclick="navigate('sosialHome')">←</button><h2>⚔️ Duel 2 Player</h2><p>Siapa cepat tekan huruf?</p>`; break;
+      case 'tantangan': container.innerHTML = `<button class="back-btn" onclick="navigate('sosialHome')">←</button><h2>🏆 Tantangan Harian</h2><p>⭐ Streak: <span id="streak"></span></p><button onclick="addStreak()">Ambil Hadiah</button>`; updateStreak(); break;
+      case 'leaderboard': container.innerHTML = `<button class="back-btn" onclick="navigate('sosialHome')">←</button><h2>🏅 Peringkat</h2><p>1. ⭐ 120</p><p>2. ⭐ 100</p>`; break;
+      case 'galeri': container.innerHTML = `<button class="back-btn" onclick="navigate('sosialHome')">←</button><h2>🖼️ Galeri</h2><div id="galleryImages"></div>`; loadGallery(); break;
+      case 'event': container.innerHTML = `<button class="back-btn" onclick="navigate('sosialHome')">←</button><h2>🎪 Event</h2><p>🎃 Stiker Halloween (Oktober)</p>`; break;
+      case 'petVirtual': container.innerHTML = `<button class="back-btn" onclick="navigate('sosialHome')">←</button><h2>🐾 Pelihara Maskot</h2><p>🐰 Kelinci lapar, beri makan 🥕</p><button onclick="alert('Nyam nyam!')">Beri makan</button>`; break;
+      case 'karaoke': container.innerHTML = `<button class="back-btn" onclick="navigate('sosialHome')">←</button><h2>🎤 Karaoke</h2><p>🎵 Twinkle twinkle little star...</p><button onclick="speak('Twinkle twinkle little star','en')">Putar</button>`; break;
+      case 'kartuUcapan': container.innerHTML = `<button class="back-btn" onclick="navigate('sosialHome')">←</button><h2>💌 Kartu Ucapan</h2><input placeholder="Pesan untuk Ibu..."><button onclick="alert('Kartu tersimpan')">Buat</button>`; break;
+      case 'kebun': container.innerHTML = `<button class="back-btn" onclick="navigate('sosialHome')">←</button><h2>🌱 Kebun Buah</h2><p>Tanam benih, siram, panen!</p><button onclick="alert('Menanam...')">Tanam</button>`; break;
+      case 'coop': container.innerHTML = `<button class="back-btn" onclick="navigate('sosialHome')">←</button><h2>👨‍👧 Co-Op</h2><p>Misi: susun 3 kata bersama Ayah/Bunda</p>`; break;
+
+      // ========== KOSTUM MASKOT ==========
+      case 'kostumMaskot': container.innerHTML = `<button class="back-btn" onclick="navigate('sosialHome')">←</button><h2>👗 Lemari Kostum Maskot</h2><p>Pilih aksesoris untuk <span id="namaMaskotKostum"></span></p><div class="kostum-select" id="kostumOptions"></div><button onclick="simpanKostum()">Simpan</button>`; renderKostum(); break;
+
+      // ========== GAMIFIKASI ==========
+      case 'tracingAngka': container.innerHTML = `<button class="back-btn" onclick="navigate('home')">←</button><h2>✍️ Tracing Angka</h2><canvas id="traceAngka" width="300" height="200"></canvas>`; initCanvas('traceAngka'); break;
+      case 'peta': container.innerHTML = `<button class="back-btn" onclick="navigate('home')">←</button><h2>🗺️ Peta Petualangan</h2><p>Level 1: Hutan 🌳</p>`; break;
+      case 'levelSystem': container.innerHTML = `<button class="back-btn" onclick="navigate('home')">←</button><h2>📈 Level</h2><p>Jawab 3 kali benar untuk naik level.</p>`; break;
+      case 'stiker': container.innerHTML = `<button class="back-btn" onclick="navigate('home')">←</button><h2>⭐ Album Stiker</h2><div id="stickerCollection"></div>`; loadStickers(); break;
+      case 'maskotPilih': container.innerHTML = `<button class="back-btn" onclick="navigate('home')">←</button><h2>🐾 Pilih Maskot</h2><div class="grid grid-3">${['🐰 Kelinci','🦊 Rubah','🐘 Gajah'].map(m=>`<div class="card" onclick="pilihMaskot('${m}')">${m}</div>`).join('')}</div>`; break;
+
+      // ========== KOGNITIF ==========
+      case 'kognitifHome': container.innerHTML = `<button class="back-btn" onclick="navigate('home')">←</button><h2>🧩 Kognitif</h2><div class="grid grid-3">${card('Shadow Match','🐾','shadowMatch')}${card('Sortir','🗂️','sortir')}${card('Suara Alam','🔊','suaraAlam')}${card('Mewarnai','🎨','mewarnai')}${card('AR Flashcards','📱','arFlashcards')}${card('Emosi','😊','emosi')}${card('Kebiasaan Baik','🧼','kebiasaanBaik')}</div>`; break;
+      case 'shadowMatch': container.innerHTML = `<button class="back-btn" onclick="navigate('kognitifHome')">←</button><h2>🐾 Shadow Match</h2><p>Cocokkan hewan dengan bayangannya</p>`; break;
+      case 'sortir': container.innerHTML = `<button class="back-btn" onclick="navigate('kognitifHome')">←</button><h2>🗂️ Sortir</h2><p>Pisahkan berdasarkan warna</p>`; break;
+      case 'suaraAlam': container.innerHTML = `<button class="back-btn" onclick="navigate('kognitifHome')">←</button><h2>🔊 Suara Alam</h2><button onclick="speak('meong','id')">🐱</button><button onclick="speak('guk','id')">🐶</button>`; break;
+      case 'mewarnai': container.innerHTML = `<button class="back-btn" onclick="navigate('kognitifHome')">←</button><h2>🎨 Mewarnai</h2><canvas id="colorCanvas" width="300" height="200"></canvas>`; initCanvas('colorCanvas'); break;
+      case 'arFlashcards': container.innerHTML = `<button class="back-btn" onclick="navigate('kognitifHome')">←</button><h2>📱 AR Flashcards</h2><p>Buka kamera untuk melihat objek 3D (simulasi)</p>`; break;
+      case 'emosi': container.innerHTML = `<button class="back-btn" onclick="navigate('kognitifHome')">←</button><h2>😊 Emosi</h2><p>😊 Senang, 😢 Sedih</p>`; break;
+      case 'kebiasaanBaik': container.innerHTML = `<button class="back-btn" onclick="navigate('kognitifHome')">←</button><h2>🧼 Kebiasaan Baik</h2><p>🪥 Gosok gigi, 🧼 Cuci tangan</p>`; break;
+
+      // ========== CERITA & AUDIO ==========
+      case 'cerita': container.innerHTML = `<button class="back-btn" onclick="navigate('home')">←</button><h2>📖 Cerita Pengantar Tidur</h2><p>Kancil dan Buaya...</p><button onclick="speak('Cerita kancil','id')">🔊</button>`; break;
+      case 'jukebox': container.innerHTML = `<button class="back-btn" onclick="navigate('home')">←</button><h2>🎵 Jukebox</h2><p>🎶 Balonku, Pelangi</p>`; break;
+      case 'papanMusik': container.innerHTML = `<button class="back-btn" onclick="navigate('home')">←</button><h2>🎹 Papan Musik</h2><div class="grid grid-4">${['C','D','E','F','G','A','B'].map(n=>`<div class="card" onclick="playNote('${n}')">${n}</div>`).join('')}</div>`; break;
+      case 'rekamSuara': container.innerHTML = `<button class="back-btn" onclick="navigate('home')">←</button><h2>🎙️ Rekam Suara</h2><button id="recordBtn">Mulai Rekam</button><audio id="audioPlayback" controls></audio>`; initRecorder(); break;
+
+      // ========== ORANG TUA ==========
+      case 'parentDashboard': container.innerHTML = `<button class="back-btn" onclick="navigate('home')">←</button><h2>👪 Dashboard</h2><p>Durasi belajar: 20 menit</p><p>Progres Iqro: Level 2</p><div class="grid grid-2">${card('Child Lock','🔒','childLock')}${card('Pengatur Waktu','⏳','durasi')}${card('Worksheet','🖨️','worksheet')}${card('Adaptif Report','📊','adaptiveReport')}${card('Cloud Sync','☁️','cloudSync')}${card('Laporan Email','📧','weeklyReport')}${card('Pengingat','⏰','pengingat')}</div>`; break;
+      case 'childLock': container.innerHTML = `<button class="back-btn" onclick="navigate('parentDashboard')">←</button><h2>🔒 Child Lock</h2><p>Soal: 12+7=?</p><input id="lockAnswer"><button onclick="if(document.getElementById('lockAnswer').value==19)alert('Terbuka')">Buka</button>`; break;
+      case 'durasi': container.innerHTML = `<button class="back-btn" onclick="navigate('parentDashboard')">←</button><h2>⏳ Pengatur Waktu</h2><input type="number" id="durasiInput" placeholder="Menit"><button onclick="setDurasi()">Simpan</button>`; break;
+      case 'worksheet': container.innerHTML = `<button class="back-btn" onclick="navigate('parentDashboard')">←</button><h2>🖨️ Cetak Lembar Kerja</h2><button onclick="window.print()">Cetak Halaman Ini</button>`; break;
+      case 'adaptiveReport': container.innerHTML = `<button class="back-btn" onclick="navigate('parentDashboard')">←</button><h2>📊 Adaptif</h2><p>Huruf sulit: <span id="hurufSulit"></span></p><button onclick="resetAdaptif()">Reset</button>`; const sulit = getHardLetters().join(', ') || '-'; document.getElementById('hurufSulit').textContent = sulit; break;
+      case 'cloudSync': container.innerHTML = `<button class="back-btn" onclick="navigate('parentDashboard')">←</button><h2>☁️ Sinkronisasi</h2><button onclick="syncData()">Sinkronkan</button><span id="syncStatus"></span>`; break;
+      case 'weeklyReport': container.innerHTML = `<button class="back-btn" onclick="navigate('parentDashboard')">←</button><h2>📧 Laporan Mingguan</h2><input type="email" placeholder="Email orang tua" id="emailReport"><button onclick="kirimLaporan()">Kirim</button>`; break;
+      case 'pengingat': container.innerHTML = `<button class="back-btn" onclick="navigate('parentDashboard')">←</button><h2>⏰ Pengingat</h2><input type="time" id="waktuPengingat"><button onclick="setPengingat()">Atur Alarm</button><p id="statusAlarm"></p>`; break;
+      default: break;
+    }
+  }
+
+  function card(title, icon, viewId) {
+    return `<div class="card" onclick="navigate('${viewId}')"><span class="icon">${icon}</span><span class="label">${title}</span></div>`;
+  }
+
+  function renderLetterGrid(gridId, data, lang) {
+    const grid = document.getElementById(gridId);
+    if(!grid) return;
+    grid.innerHTML = data.map(item=>`<div class="letter-item" onclick="speak('${item.letter}','${lang}')">${item.letter}</div>`).join('');
+  }
+
+  // ========== CANVAS TRACING ==========
+  function initCanvas(canvasId='traceCanvas') {
+    const canvas = document.getElementById(canvasId);
+    if(!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    canvas.onmousedown = canvas.ontouchstart = e => { drawing=true; ctx.beginPath(); const p=getPos(e,canvas); ctx.moveTo(p.x,p.y); };
+    canvas.onmousemove = canvas.ontouchmove = e => { if(!drawing)return; e.preventDefault(); const p=getPos(e,canvas); ctx.lineTo(p.x,p.y); ctx.strokeStyle='#4a7c59'; ctx.lineWidth=5; ctx.stroke(); };
+    canvas.onmouseup = canvas.ontouchend = () => drawing=false;
+  }
+  function getPos(e, canvas) {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return { x: clientX - rect.left, y: clientY - rect.top };
+  }
+  function clearCanvas() { const c=document.querySelector('canvas'); if(c) c.getContext('2d').clearRect(0,0,c.width,c.height); }
+  function saveCanvas() { const c=document.querySelector('canvas'); if(c){ const a=document.createElement('a'); a.href=c.toDataURL(); a.download='tracing.png'; a.click(); } }
+
+  // ========== OPERASI MATEMATIKA ==========
+  let jawabanOp;
+  function generateOperasi() {
+    const a = Math.floor(Math.random()*10)+1;
+    const b = Math.floor(Math.random()*10)+1;
+    document.getElementById('soalOp').innerText = `${a} + ${b} = ?`;
+    jawabanOp = a+b;
+  }
+  function cekOperasi() {
+    const jwb = parseInt(document.getElementById('jawabanOp').value);
+    if(jwb===jawabanOp) { alert('Benar!'); confetti(); generateOperasi(); }
+    else alert('Coba lagi');
+  }
+
+  // ========== KAMUS ==========
+  function renderKamus() {
+    const tabs = document.getElementById('kategoriTabs');
+    const content = document.getElementById('kamusContent');
+    const kategori = ['Buah','Hewan','Warna'];
+    tabs.innerHTML = kategori.map(k=>`<span class="tab" onclick="pilihKategori('${k}')">${k}</span>`).join('');
+    pilihKategori('Buah');
+  }
+  function pilihKategori(kat) {
+    const data = {Buah:['Apel','Pisang','Jeruk'], Hewan:['Kucing','Anjing','Gajah'], Warna:['Merah','Biru','Hijau']};
+    document.getElementById('kamusContent').innerHTML = data[kat].map(item=>`<div class="list-item" onclick="speak('${item}','id')">${item}</div>`).join('');
+  }
+
+  // ========== STREAK & GALERI ==========
+  function updateStreak() { document.getElementById('streak').innerText = localStorage.getItem('streak')||0; }
+  function addStreak() {
+    let s = parseInt(localStorage.getItem('streak')||0)+1;
+    localStorage.setItem('streak',s);
+    updateStreak();
+    confetti();
+    alert('Kamu dapat stiker! ⭐');
+  }
+  function loadGallery() {
+    const imgs = JSON.parse(localStorage.getItem('gallery')||'[]');
+    document.getElementById('galleryImages').innerHTML = imgs.length? imgs.map(src=>`<img src="${src}" width="100">`).join('') : '<p>Belum ada karya</p>';
+  }
+
+  // ========== MUSIK ==========
+  function playNote(note) {
+    const ctx = new (window.AudioContext||window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    osc.frequency.value = {'C':262,'D':294,'E':330,'F':349,'G':392,'A':440,'B':494}[note];
+    osc.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime+0.3);
+  }
+
+  // ========== REKAM SUARA ==========
+  let mediaRecorder, audioChunks=[];
+  function initRecorder() {
+    const btn = document.getElementById('recordBtn');
+    if(!btn) return;
+    btn.onclick = async () => {
+      if(mediaRecorder && mediaRecorder.state==='recording') {
+        mediaRecorder.stop();
+        btn.innerText='Mulai Rekam';
+      } else {
+        const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(audioChunks,{type:'audio/webm'});
+          document.getElementById('audioPlayback').src = URL.createObjectURL(blob);
+          audioChunks=[];
+        };
+        mediaRecorder.start();
+        btn.innerText='Berhenti';
+      }
+    };
+  }
+
+  // ========== ORANG TUA ==========
+  function setDurasi() {
+    const menit = document.getElementById('durasiInput').value;
+    localStorage.setItem('durasi',menit);
+    alert('Durasi belajar disetel '+menit+' menit');
+  }
+  function syncData() {
+    document.getElementById('syncStatus').innerHTML = '<span class="sync-animation">🔄</span>';
+    setTimeout(() => document.getElementById('syncStatus').innerHTML = '✅ Tersimpan (simulasi)', 2000);
+  }
+  function kirimLaporan() {
+    const email = document.getElementById('emailReport').value;
+    if(email) alert(`Laporan dikirim ke ${email} (simulasi)`);
+  }
+  function setPengingat() {
+    const waktu = document.getElementById('waktuPengingat').value;
+    if(!waktu) return;
+    const [jam, menit] = waktu.split(':');
+    const now = new Date();
+    const target = new Date();
+    target.setHours(jam, menit, 0, 0);
+    if(target <= now) target.setDate(target.getDate()+1);
+    const delay = target - now;
+    document.getElementById('statusAlarm').textContent = 'Alarm disetel untuk '+waktu;
+    setTimeout(() => {
+      if(Notification.permission === 'granted') new Notification('Sumbul Kids', {body:'Waktunya belajar dan mengaji! 🌿'});
+      else if(Notification.permission !== 'denied') Notification.requestPermission().then(p=>{ if(p==='granted') new Notification('Sumbul Kids', {body:'Ayo belajar!'}); });
+      speak('Ayo belajar dan mengaji!', 'id');
+    }, delay);
+  }
+
+  // ========== FITUR PENDAMPING ==========
+  function updateMaskotAppearance() {
+    const maskot = localStorage.getItem('maskot') || '🐰 Kelinci';
+    let icon = maskot.split(' ')[0];
+    const kostum = JSON.parse(localStorage.getItem('kostum') || '[]');
+    document.getElementById('maskotIcon').textContent = kostum.join('') + icon;
+  }
+  function pilihMaskot(m) {
+    localStorage.setItem('maskot', m);
+    updateMaskotAppearance();
+    alert('Maskot dipilih!');
+  }
+  function renderKostum() {
+    const maskot = localStorage.getItem('maskot') || '🐰 Kelinci';
+    document.getElementById('namaMaskotKostum').textContent = maskot;
+    const aksesoris = ['🎩','🥽','🧣','👑'];
+    const active = JSON.parse(localStorage.getItem('kostum') || '[]');
+    document.getElementById('kostumOptions').innerHTML = aksesoris.map(a=>`<span class="kostum-option ${active.includes(a)?'active':''}" onclick="toggleKostum('${a}')">${a}</span>`).join('');
+  }
+  function toggleKostum(emoji) {
+    let active = JSON.parse(localStorage.getItem('kostum') || '[]');
+    if(active.includes(emoji)) active = active.filter(e=>e!==emoji);
+    else active.push(emoji);
+    localStorage.setItem('kostum', JSON.stringify(active));
+    renderKostum();
+    updateMaskotAppearance();
+  }
+  function simpanKostum() { alert('Kostum disimpan!'); navigate('sosialHome'); }
+
+  // Adaptif
+  function trackMistake(huruf) {
+    let mistakes = JSON.parse(localStorage.getItem('mistakes') || '{}');
+    mistakes[huruf] = (mistakes[huruf] || 0) + 1;
+    localStorage.setItem('mistakes', JSON.stringify(mistakes));
+  }
+  function getHardLetters() {
+    let mistakes = JSON.parse(localStorage.getItem('mistakes') || '{}');
+    return Object.keys(mistakes).sort((a,b)=>mistakes[b]-mistakes[a]).slice(0,3);
+  }
+  function resetAdaptif() { localStorage.removeItem('mistakes'); navigate('adaptiveReport'); }
+  function generateTebakAdaptive() {
+    const hard = getHardLetters();
+    let pool = hijaiyah;
+    if(hard.length) {
+      const hardPool = pool.filter(h=>hard.includes(h.letter));
+      if(hardPool.length) {
+        const rand = hardPool[Math.floor(Math.random()*hardPool.length)];
+        speak(rand.letter,'ar');
+        tampilkanOpsi(rand);
+        return;
+      }
+    }
+    const rand = pool[Math.floor(Math.random()*pool.length)];
+    speak(rand.letter,'ar');
+    tampilkanOpsi(rand);
+  }
+  function tampilkanOpsi(jawaban) {
+    const grid = document.getElementById('tebakOptions');
+    let opts = [jawaban];
+    while(opts.length<4){
+      let r = hijaiyah[Math.floor(Math.random()*hijaiyah.length)];
+      if(!opts.find(o=>o.letter===r.letter)) opts.push(r);
+    }
+    opts.sort(()=>Math.random()-0.5);
+    grid.innerHTML = opts.map(o=>`<div class="letter-item" onclick="cekTebakan('${o.letter}','${jawaban.letter}')">${o.letter}</div>`).join('');
+  }
+  function cekTebakan(pilih, benar) {
+    if(pilih===benar) { alert('MasyaAllah! Benar 🎉'); confetti(); generateTebakAdaptive(); }
+    else { alert('Coba lagi'); trackMistake(benar); }
+  }
+
+  // Stiker
+  function loadStickers() {
+    const s = JSON.parse(localStorage.getItem('sticker')||'[]');
+    document.getElementById('stickerCollection').innerHTML = s.length? s.map(st=>`<span style="font-size:2rem">${st}</span>`).join('') : 'Belum ada stiker';
+  }
+
+  // Confetti
+  function confetti() {
+    for(let i=0;i<30;i++){
+      const el = document.createElement('div');
+      el.className='confetti';
+      el.style.left=Math.random()*100+'%';
+      el.style.animationDuration=Math.random()*2+1+'s';
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),2000);
+    }
+  }
+
+  // Mode malam
+  function toggleNight() {
+    document.body.classList.toggle('night');
+    document.querySelector('.night-toggle').textContent = document.body.classList.contains('night')? '☀️':'🌙';
+  }
+
+  // Popup
+  function openPopup(l,t) { currentPopupText=t; document.getElementById('popupLetter').innerText=l; document.getElementById('popup').classList.add('show'); speak(t,'ar'); }
+  function closePopup() { document.getElementById('popup').classList.remove('show'); }
+  function speakPopup() { speak(currentPopupText,'ar'); }
+
+  // Service worker offline
+  if('serviceWorker' in navigator) window.addEventListener('load',()=>{ navigator.serviceWorker.register('data:application/javascript,'+encodeURIComponent("self.addEventListener('install',e=>{e.waitUntil(caches.open('v1').then(c=>c.addAll(['./'])));}); self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));});")) });
+
+  // Inisialisasi
+  navigate('home');
+  updateMaskotAppearance();
+  if(Notification.permission === 'default') Notification.requestPermission();
+</script>
+</body>
+  </html>
